@@ -1,0 +1,14 @@
+# Environments
+backend/env/
+env/
+venv/
+.env
+backend/.env
+
+# Databases & Cache
+backend/chroma_db/
+backend/database/
+__pycache__/
+
+# Frontend
+frontend/node_modules/

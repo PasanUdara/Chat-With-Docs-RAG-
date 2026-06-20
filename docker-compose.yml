@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+# The Backend Services
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    volumes:
+    # CRITICAL FOR RAG: This ensures ChromaDB saves your PDF data to your actual hard drive.
+      # If we don't do this, your vector database deletes itself every time the container stops
+      - ./backend/chroma_db:/app/chroma_db
+
+# The Frontend Services
+  web:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api # Tells Docker to start the backend BEFORE starting the frontend
